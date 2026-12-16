@@ -6,7 +6,7 @@ tags: [series:un-risque-une-mesure, entra-id, privileged-access, pim, just-in-ti
 categories: [identite, entra-id]
 readtime: true
 comments: true
-cover-img: "assets/img/banners/banner1.png"
+cover-img: "assets/img/banners/banner1.jpg"
 thumbnail-img: "assets/img/posts/series/un-risque-une-mesure/2026-01-06-entra-id-privileged-accounts.png"
 series: R1M
 series_order: 050
@@ -37,7 +37,7 @@ Un administrateur global, Exchange ou Security détient ses privilèges en conti
 
 Qu’il soit en train d’exécuter une opération critique un mardi matin, de consulter ses mails personnels à la pause déjeuner, en déplacement à l’étranger ou simplement inactif le week-end, le niveau de privilège reste strictement identique. Le rôle est attaché à l’identité de manière statique.
 
-![Microsoft 365 - Standing access](/assets/img/posts/series/un-risque-une-mesure/2026-01-06-microsoft-admins-standing-privileges.png)
+![Microsoft 365 - Standing access](/assets/img/posts/series/un-risque-une-mesure/2026-01-06-microsoft-admins-standing-privileges.jpg)
 
 Dans un environnement cloud, cette situation est particulièrement problématique.  
 Si ce compte est compromis — par phishing, vol de token ou malware sur le poste — l’attaquant n’a pas besoin d’escalader quoi que ce soit. Il hérite immédiatement de l’intégralité des privilèges. La compromission d’une identité devient mécaniquement une compromission du tenant.

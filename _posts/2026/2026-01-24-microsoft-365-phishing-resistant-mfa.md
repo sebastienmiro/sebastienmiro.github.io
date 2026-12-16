@@ -12,8 +12,8 @@ tags:
   - windows-hello-for-business
   - conditional-access
   - zero-trust
-cover-img: "assets/img/posts/2026/24/mfa-phish-cover.png"
-thumbnail-img: "assets/img/posts/2026/24/mfa-phish-cover.png"
+cover-img: "assets/img/posts/2026/24/mfa-phish-cover.jpg"
+thumbnail-img: "assets/img/posts/2026/24/mfa-phish-cover.jpg"
 readtime: true
 comments: true
 sidebar: true
@@ -74,7 +74,7 @@ Les méthodes basées sur des codes ou des validations hors bande reposent sur d
 
 Le tableau ci-dessous reprend la classification retenue par Microsoft et permet de visualiser concrètement cette distinction.
 
-![Tableau comparatif des méthodes d'authentification](/assets/img/posts/2026/24/tableau-comparatif-resistance-phishing.png)
+![Tableau comparatif des méthodes d'authentification](/assets/img/posts/2026/24/tableau-comparatif-resistance-phishing.jpg)
 
 Cette classification n’a pas uniquement un intérêt théorique. Elle est directement exploitable dans Entra ID, où il est possible d’exiger une **authentication strength** spécifique correspondant à une MFA résistante au phishing, plutôt que de se contenter d’une exigence générique de MFA.
 
@@ -182,7 +182,7 @@ Si un site de phishing tente de relayer l’authentification, la clé détecte q
 
 Cette liaison à l’origine est absente des méthodes MFA basées sur des codes ou des validations hors bande.
 
-![Liaison cryptographique](/assets/img/posts/2026/24/cryptographic-binding-to-origin.png)
+![Liaison cryptographique](/assets/img/posts/2026/24/cryptographic-binding-to-origin.jpg)
 
 ### Modèle challenge-response et unicité des échanges
 
@@ -211,7 +211,7 @@ Elles ne couvrent pas :
 
 La résistance au phishing concerne exclusivement la phase d’authentification. Elle doit être comprise comme un renforcement ciblé de ce point de contrôle, et non comme une protection globale de l’identité.
 
-![Propriétés techniques des méthodes d'authentification résistantes au phishing](/assets/img/posts/2026/24/proprietes-phishing-resistant.png)
+![Propriétés techniques des méthodes d'authentification résistantes au phishing](/assets/img/posts/2026/24/proprietes-phishing-resistant.jpg)
 *Synthèse visuelle des quatre propriétés techniques fondamentales qui rendent une méthode d'authentification résistante au phishing, par opposition aux méthodes MFA classiques.*
 
 ## 6. Mise en œuvre du phishing-resistant MFA dans Entra ID
@@ -232,7 +232,7 @@ C’est à ce niveau que sont activées :
 
 Cette étape ne force encore aucun comportement. Elle rend les mécanismes disponibles, mais ne garantit pas qu’ils seront utilisés. Une activation globale, sans ciblage, conduit souvent à des usages hétérogènes et à des écarts de maturité entre utilisateurs.
 
-![Authentication methods in Microsoft 365](/assets/img/posts/2026/24/authentication-methods-microsoft-365.png)
+![Authentication methods in Microsoft 365](/assets/img/posts/2026/24/authentication-methods-microsoft-365.jpg)
 
 ### Exiger une MFA résistante au phishing via l’accès conditionnel
 
@@ -247,7 +247,7 @@ Cette approche présente plusieurs avantages :
 
 Le phishing-resistant MFA devient ainsi une exigence contextuelle, et non une règle universelle appliquée indistinctement.
 
-![Ask phishing resistant method with Conditional Access](/assets/img/posts/2026/24/conditional-access-phishing-resistant.png)
+![Ask phishing resistant method with Conditional Access](/assets/img/posts/2026/24/conditional-access-phishing-resistant.jpg)
 
 ### Ciblage et progressivité
 
@@ -282,7 +282,7 @@ Perte de dispositif, changement de terminal ou incident utilisateur nécessitent
 
 Ces mécanismes ne doivent pas être considérés comme des contournements, mais comme des composantes à part entière du dispositif d’authentification.
 
-![Accès de secours dans Microsoft 365](/assets/img/posts/2026/24/phishing-resistant-mfa-tap-emergency-access.png)
+![Accès de secours dans Microsoft 365](/assets/img/posts/2026/24/phishing-resistant-mfa-tap-emergency-access.jpg)
 
 ## 7. Ce que ça change opérationnellement
 
@@ -328,7 +328,7 @@ Sur le plan opérationnel, le phishing-resistant MFA déplace une partie des res
 
 Ce déplacement est cohérent avec l’objectif recherché, mais il suppose que ces nouveaux points de contrôle soient effectivement maîtrisés.
 
-![Impacts opérationnels phish-resistant MFA](/assets/img/posts/2026/24/phishing-resistant-mfa-impact-operationnels.png)
+![Impacts opérationnels phish-resistant MFA](/assets/img/posts/2026/24/phishing-resistant-mfa-impact-operationnels.jpg)
 
 ## 8. Limites et angles morts
 
@@ -366,7 +366,7 @@ Le déploiement du phishing-resistant MFA peut donner l’impression que le risq
 
 La résistance au phishing améliore un point précis du dispositif. Elle ne remplace ni la gouvernance des identités, ni les contrôles en aval de l’authentification.
 
-![Limites et angles morts du MFA phish-resistant](/assets/img/posts/2026/24/phish-resistant-mfa-limites-angles-morts.png)
+![Limites et angles morts du MFA phish-resistant](/assets/img/posts/2026/24/phish-resistant-mfa-limites-angles-morts.jpg)
 *Ce schéma rappelle que le MFA résistant au phishing est un bouclier efficace contre une menace précise, mais pas une armure totale. Il ne protège pas contre la compromission du terminal, le vol de session après connexion, les erreurs de configuration ou le danger de relâcher la vigilance sur les autres contrôles de sécurité.*
 
 ## 9. Comment intégrer le phishing-resistant MFA dans une stratégie Zero Trust
@@ -403,7 +403,7 @@ Le phishing-resistant MFA apporte une réponse technique adaptée à l’évolut
 
 Cette efficacité repose toutefois sur des mécanismes précis, et non sur une notion générique de MFA. Toutes les méthodes multifacteur ne se valent pas face aux attaques actuelles, et la distinction entre MFA “activée” et MFA résistante au phishing a des implications concrètes sur le niveau de risque résiduel.
 
-![Ce n'est pas une solution magique](/assets/img/posts/2026/24/phish-resistant-mfa-conclusion-magique.png)
+![Ce n'est pas une solution magique](/assets/img/posts/2026/24/phish-resistant-mfa-conclusion-magique.jpg)
 
 Le phishing-resistant MFA ne constitue pas une protection globale de l’identité. Il renforce la phase d’authentification, sans couvrir les risques liés aux terminaux compromis, aux sessions existantes ou aux droits accordés après connexion. Son apport dépend donc directement de la manière dont il est intégré dans un ensemble cohérent de contrôles.
 

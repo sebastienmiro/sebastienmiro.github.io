@@ -7,8 +7,8 @@ tags: [series:itdr-microsoft, itdr, entra-id-protection, risque-identite, micros
 categories: [technique, analyse]
 readtime: true
 comments: true
-cover-img: "assets/img/banners/banner-itdr.png"
-thumbnail-img: "assets/img/posts/series/itdr-microsoft/010/010-thumb.png"
+cover-img: "assets/img/banners/banner-itdr.jpg"
+thumbnail-img: "assets/img/posts/series/itdr-microsoft/010/010-thumb.jpg"
 series: ITDR
 series_order: 010
 sidebar: true

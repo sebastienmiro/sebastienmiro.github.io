@@ -6,7 +6,7 @@ tags: [series:un-risque-une-mesure, entra-id, sessions, conditional-access, sign
 categories: [identite, entra-id]
 readtime: true
 comments: true
-cover-img: "assets/img/banners/banner2.png"
+cover-img: "assets/img/banners/banner2.jpg"
 thumbnail-img: "assets/img/posts/series/un-risque-une-mesure/2025-12-30-entra-id-session-persistante-sign-in-frequency.png"
 series: R1M
 series_order: 040
@@ -29,7 +29,7 @@ Dans les faits, cette hypothèse n’est pas toujours vérifiée. Le contexte da
 
 La sécurité de l’identité ne se limite donc pas au moment de l’authentification. Elle dépend également de la manière dont la validité des sessions est définie, contrôlée et remise en cause dans le temps.
 
-![Session lifetime](/assets/img/posts/series/un-risque-une-mesure/2025-12-30-token-duration-timeline.png)
+![Session lifetime](/assets/img/posts/series/un-risque-une-mesure/2025-12-30-token-duration-timeline.jpg)
 
 ## Le risque : confondre authentification réussie et accès légitime durable
 

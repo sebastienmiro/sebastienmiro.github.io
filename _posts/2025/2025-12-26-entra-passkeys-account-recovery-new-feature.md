@@ -7,7 +7,7 @@ tags: [entra-id, passkeys, mfa, recuperation-compte, identite, gouvernance]
 readtime: true
 comments: true
 cover-img: "assets/img/banners/banner-architecture-best-practices.png"
-thumbnail-img: "assets/img/posts/2025/12/2025-12-26-entra-passkeys-account-recovery-new-feature.png"
+thumbnail-img: "assets/img/posts/2025/12/2025-12-26-entra-passkeys-account-recovery-new-feature.jpg"
 featured: false
 sidebar: true
 level: Analyse

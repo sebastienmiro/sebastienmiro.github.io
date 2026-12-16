@@ -20,7 +20,7 @@ scope:
   - Microsoft Entra ID
   - Conditional Access
   - MFA
-cover-img: "assets/img/banners/banner2.png"
+cover-img: "assets/img/banners/banner2.jpg"
 thumbnail-img: "assets/img/posts/2026/20260331-thumb.png"
 ---
 

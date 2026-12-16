@@ -6,8 +6,8 @@ tags: [edito]
 categories: [personnel]
 readtime: true
 comments: true
-cover-img: "assets/img/banners/banner1.png"
-thumbnail-img: "assets/img/posts/nouveau-depart.png"
+cover-img: "assets/img/banners/banner1.jpg"
+thumbnail-img: "assets/img/posts/nouveau-depart.jpg"
 sidebar: true
 featured: true
 featured_reason: "Cet article explique pourquoi ce blog redémarre après un faux départ."

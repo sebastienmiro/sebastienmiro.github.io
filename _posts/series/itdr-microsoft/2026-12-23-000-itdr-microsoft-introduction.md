@@ -7,8 +7,8 @@ tags: [series:itdr-microsoft, itdr, entra-id-protection, defender-for-identity, 
 categories: [analyse, gouvernance]
 readtime: true
 comments: true
-cover-img: "assets/img/banners/banner-itdr.png"
-thumbnail-img: "assets/img/posts/series/itdr-microsoft/000/000-thumb.png"
+cover-img: "assets/img/banners/banner-itdr.jpg"
+thumbnail-img: "assets/img/posts/series/itdr-microsoft/000/000-thumb.jpg"
 series: ITDR
 series_order: 000
 sidebar: true

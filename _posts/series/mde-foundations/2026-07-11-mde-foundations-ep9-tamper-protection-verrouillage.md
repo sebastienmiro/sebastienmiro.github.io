@@ -15,8 +15,8 @@ sidebar: false
 level: Intermédiaire
 platform: Microsoft Defender for Endpoint
 scope: Postes de travail / Serveurs
-cover-img: assets/img/posts/series/mde-foundations/2026/07/mde-foundations-ep9-cover.png
-thumbnail-img: assets/img/posts/series/mde-foundations/2026/07/mde-foundations-ep9-thumb.png
+cover-img: assets/img/posts/series/mde-foundations/2026/07/mde-foundations-ep9-cover.jpg
+thumbnail-img: assets/img/posts/series/mde-foundations/2026/07/mde-foundations-ep9-thumb.jpg
 series: MDE Foundations
 series_order: 9
 ---
@@ -42,7 +42,7 @@ Les seuls vecteurs autorisés pour modifier ces paramètres sont les policies In
 
 Les GPO classiques, les scripts PowerShell locaux (`Set-MpPreference -DisableRealtimeMonitoring $true`), les modifications de registre, ne fonctionnent pas. Tamper Protection les ignore silencieusement et logge la tentative.
 
-![Tamper protection - Avant/Après](/assets/img/posts/series/mde-foundations/2026/07/mde-foundations-ep9-figure1.png)
+![Tamper protection - Avant/Après](/assets/img/posts/series/mde-foundations/2026/07/mde-foundations-ep9-figure1.jpg)
 
 ## Le rôle critique en cas de compromission
 

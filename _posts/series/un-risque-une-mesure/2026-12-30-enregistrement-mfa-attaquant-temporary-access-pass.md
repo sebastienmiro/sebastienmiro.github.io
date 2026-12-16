@@ -7,7 +7,7 @@ tags: [series:un-risque-une-mesure, entra-id, mfa, conditional-access, temporary
 categories: [technique, gouvernance]
 readtime: true
 comments: true
-cover-img: "assets/img/banners/banner4.png"
+cover-img: "assets/img/banners/banner4.jpg"
 thumbnail-img: "assets/img/posts/series/un-risque-une-mesure/2026-12-30-enregistrement-mfa-attaquant-temporary-access-pass.png"
 series: R1M
 series_order: 110

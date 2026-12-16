@@ -6,7 +6,7 @@ tags: [series:un-risque-une-mesure, conditional-access, security-defaults]
 categories: [identite, entra-id]
 readtime: true
 comments: true
-cover-img: "assets/img/banners/banner4.png"
+cover-img: "assets/img/banners/banner4.jpg"
 thumbnail-img: "assets/img/posts/series/un-risque-une-mesure/2025-12-12-security-defaults-vs-conditional-access.png"
 series: R1M
 series_order: 010

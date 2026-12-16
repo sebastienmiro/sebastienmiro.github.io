@@ -20,8 +20,8 @@ scope:
   - Microsoft Entra ID
   - Account Recovery
   - Authentication
-thumbnail-img: "assets/img/posts/2026/05/news-entra-cover.png"
-cover-img: "/assets/img/posts/covers/news-entra-cover.png"
+thumbnail-img: "assets/img/posts/2026/05/news-entra-cover.jpg"
+cover-img: "assets/img/posts/2026/05/news-entra-cover.jpg"
 ---
 
 > Microsoft a annoncé le 7 mai 2026, à l'occasion du World Passkey Day, la disponibilité générale de l'**Account Recovery** dans Entra ID. La fonctionnalité couvre trois moments précis dans le cycle de vie d'une identité : l'onboarding initial, les access requests, et la récupération de compte après une perte d'accès.

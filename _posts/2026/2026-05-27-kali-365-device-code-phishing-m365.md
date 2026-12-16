@@ -21,7 +21,7 @@ scope:
   - Microsoft Entra ID
   - Conditional Access
   - Microsoft Defender XDR
-thumbnail-img: "assets/img/posts/2026/05/kali365-device-code-thumb.png"
+thumbnail-img: "assets/img/posts/2026/05/kali365-device-code-thumb.jpg"
 cover-img: "/assets/img/posts/2026/05/kali365-device-code-cover.png"
 ---
 

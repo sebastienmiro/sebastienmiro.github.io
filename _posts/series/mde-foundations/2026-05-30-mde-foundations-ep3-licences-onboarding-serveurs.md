@@ -16,8 +16,8 @@ sidebar: false
 level: Intermédiaire
 platform: Microsoft Defender for Endpoint
 scope: Serveurs
-cover-img: assets/img/posts/series/mde-foundations/2026/05/mde-foundations-ep3-cover.png
-thumbnail-img: assets/img/posts/series/mde-foundations/2026/05/mde-foundations-ep3-thumb.png
+cover-img: assets/img/posts/series/mde-foundations/2026/05/mde-foundations-ep3-cover.jpg
+thumbnail-img: assets/img/posts/series/mde-foundations/2026/05/mde-foundations-ep3-thumb.jpg
 series: MDE Foundations
 series_order: 3
 ---
@@ -57,7 +57,7 @@ Elle s'applique nativement aux serveurs Azure. Pour des serveurs on-premises, AW
 
 ### Récapitulatif
 
-![Tableau comparatif des licences MDE for Servers](/assets/img/posts/series/mde-foundations/2026/05/mde-foundations-ep3-figure1.png)
+![Tableau comparatif des licences MDE for Servers](/assets/img/posts/series/mde-foundations/2026/05/mde-foundations-ep3-figure1.jpg)
 
 Les trois options offrent les mêmes capacités EDR de base (P2 dans tous les cas inclut investigation automatisée et threat hunting). Le choix dépend de ton modèle de facturation préféré, de la taille de ton parc, et de ton degré d'intégration avec Azure.
 

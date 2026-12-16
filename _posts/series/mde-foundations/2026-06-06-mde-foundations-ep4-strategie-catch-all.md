@@ -16,8 +16,8 @@ mermaid: true
 level: Intermédiaire
 platform: Microsoft Defender for Endpoint
 scope: Postes de travail / Serveurs
-cover-img: assets/img/posts/series/mde-foundations/2026/06/mde-foundations-ep4-cover.png
-thumbnail-img: assets/img/posts/series/mde-foundations/2026/06/mde-foundations-ep4-thumb.png
+cover-img: assets/img/posts/series/mde-foundations/2026/06/mde-foundations-ep4-cover.jpg
+thumbnail-img: assets/img/posts/series/mde-foundations/2026/06/mde-foundations-ep4-thumb.jpg
 series: MDE Foundations
 series_order: 4
 ---

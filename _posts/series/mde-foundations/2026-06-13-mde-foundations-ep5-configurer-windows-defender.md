@@ -16,7 +16,7 @@ level: Intermédiaire
 platform: Microsoft Defender for Endpoint
 scope: Postes de travail / Serveurs
 cover-img: assets/img/posts/series/mde-foundations/2026/06/mde-foundations-ep5-cover.png
-thumbnail-img: assets/img/posts/series/mde-foundations/2026/06/mde-foundations-ep5-thumb.png
+thumbnail-img: assets/img/posts/series/mde-foundations/2026/06/mde-foundations-ep5-thumb.jpg
 series: MDE Foundations
 series_order: 5
 ---

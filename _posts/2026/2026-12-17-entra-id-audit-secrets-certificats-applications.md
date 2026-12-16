@@ -20,7 +20,7 @@ scope:
   - App registrations
   - Service principals
   - Secrets et certificats
-cover-img: "assets/img/posts/2026/05/news-entra-cover.png"
+cover-img: "assets/img/posts/2026/05/news-entra-cover.jpg"
 thumbnail-img: "assets/img/posts/2026/12/audit-secrets-certificats-thumb.png"
 ---
 

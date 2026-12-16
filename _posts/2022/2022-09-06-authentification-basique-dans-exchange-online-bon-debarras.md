@@ -59,4 +59,4 @@ C'est tout simplement une question élémentaire de sécurité : même si la con
 
 Pour migrer vos charges de travail et applications s'appuyant sur l'authentification basique, utilisez des jetons OAuth ayant une durée de vie limitée dans le temps. Ces jetons ont l'avantage de ne pas pouvoir être utilisés pour s'authentifier sur les services autres que ceux pour lesquels ils ont été générés initialement.
 
-Si cela peut vous être utile, la [documentation permettant de désactiver l'authentification basique se trouve ici](https://docs.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/disable-basic-authentication-in-exchange-online?WT.mc_id=AZ-MVP-5004580). Bon courage :-)
+Si cela peut vous être utile, la [documentation permettant de désactiver l'authentification basique se trouve ici](https://docs.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/disable-basic-authentication-in-exchange-online). Bon courage :-)

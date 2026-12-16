@@ -6,7 +6,7 @@ tags: [series:un-risque-une-mesure, entra-id, workload-identity, app-registratio
 categories: [identite, entra-id]
 readtime: true
 comments: true
-cover-img: "assets/img/banners/banner4.png"
+cover-img: "assets/img/banners/banner4.jpg"
 thumbnail-img: "assets/img/posts/series/un-risque-une-mesure/2026-01-13-entra-id-app-registration-scope-management.png"
 series: R1M
 series_order: 060

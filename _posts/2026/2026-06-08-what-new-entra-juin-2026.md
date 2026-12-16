@@ -20,8 +20,8 @@ scope:
   - Microsoft Entra ID
   - Microsoft Entra ID Governance
   - Global Secure Access
-thumbnail-img: "assets/img/posts/2026/06/whatsnew-juin-2026-thumb.png"
-cover-img: "/assets/img/posts/2026/05/news-entra-cover.png"
+thumbnail-img: "assets/img/posts/2026/06/whatsnew-juin-2026-thumb.jpg"
+cover-img: "/assets/img/posts/2026/05/news-entra-cover.jpg"
 ---
 
 > Le What's New de juin raconte deux histoires en parallèle. D'un côté, Microsoft continue de pousser le passwordless : passkeys sur Windows, passkeys dans les campagnes d'enregistrement, plus de place pour les profils passkey, phish-resistant MFA qui débarque enfin sur Linux. De l'autre, un travail de fond sur les identités à privilèges et la gouvernance : réponse SOC sans escalade de droits, gouvernance des rôles Azure, parrainage des identités d'agents.

@@ -4,8 +4,8 @@ date: 2026-01-07 07:45:00 +01:00
 layout: post
 categories: [gouvernance, information]
 tags: [exchange-online, archivage, retention, support, gouvernance, m365]
-cover-img: "assets/img/banners/banner1.png"
-thumbnail-img: "assets/img/posts/2026/01/2026-01-07-exchange-online-auto-archiving-thumbnail.png"
+cover-img: "assets/img/banners/banner1.jpg"
+thumbnail-img: "assets/img/posts/2026/01/2026-01-07-exchange-online-auto-archiving-thumbnail.jpg"
 readtime: true
 comments: true
 sidebar: true
@@ -50,7 +50,7 @@ Concrètement, cela permet :
 Microsoft positionne clairement cette fonctionnalité comme une **mesure préventive**, destinée à éviter le scénario bien connu :  
 > *« Je ne peux plus envoyer d’e-mails, ma boîte est pleine. »*
 
-![Exchange Online auto-archiving](/assets/img/posts/2026/01/2026-01-07-exchange-online-auto-archiving.png)
+![Exchange Online auto-archiving](/assets/img/posts/2026/01/2026-01-07-exchange-online-auto-archiving.jpg)
 
 ### Calendrier de déploiement
 

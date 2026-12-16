@@ -32,7 +32,7 @@ S’il est vigilant, ou s’il utilise une MFA résistante au phishing, l’atta
 
 Avec le consent phishing, le déroulé est différent.
 
-![Entra ID - Illicit consent workflow](/assets/img/posts/series/un-risque-une-mesure/2026-01-19-illicit-consent-grant.png)
+![Entra ID - Illicit consent workflow](/assets/img/posts/series/un-risque-une-mesure/2026-01-19-illicit-consent-grant.jpg)
 
 L’utilisateur reçoit un lien vers une application présentée comme légitime : outil collaboratif, mise à jour Office, connecteur métier.  
 Il clique, arrive sur **la vraie page Microsoft**, s’authentifie normalement et valide sa MFA sans anomalie.
@@ -121,7 +121,7 @@ Ce mécanisme permet :
 - d’éviter les exceptions sauvages,
 - de répartir la charge sans la concentrer sur un seul Global Admin.
 
-![Entra ID - Admin approval workflow](/assets/img/posts/series/un-risque-une-mesure/2026-01-19-illicit-consent.png)
+![Entra ID - Admin approval workflow](/assets/img/posts/series/un-risque-une-mesure/2026-01-19-illicit-consent.jpg)
 
 ## Traiter l’existant : le consent phishing d’hier est encore actif aujourd’hui
 

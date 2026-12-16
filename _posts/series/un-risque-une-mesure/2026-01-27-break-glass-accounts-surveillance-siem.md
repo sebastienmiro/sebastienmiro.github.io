@@ -6,7 +6,7 @@ tags: [series:un-risque-une-mesure, entra-id, break-glass, emergency-access, sen
 categories: [identite, entra-id]
 readtime: true
 comments: true
-cover-img: "assets/img/posts/series/un-risque-une-mesure/2026-01-26-break-glass-fail-oups-la-boulette.png"
+cover-img: "assets/img/posts/series/un-risque-une-mesure/2026-01-26-break-glass-fail-oups-la-boulette.jpg"
 thumbnail-img: "assets/img/posts/series/un-risque-une-mesure/2026-01-27-break-glass-accounts-surveillance-siem.png"
 series: R1M
 series_order: 080
@@ -78,7 +78,7 @@ Deux options sont réalistes :
 - un mot de passe extrêmement long, aléatoire, stocké physiquement et séparé en plusieurs parties,
 - ou une clé matérielle FIDO2, à condition que son usage ne dépende d’aucune politique d’accès conditionnel.
 
-![Breakglass - FIDO2 protected account](/assets/img/posts/series/un-risque-une-mesure/2026-01-26-fido2-break-glass.png)
+![Breakglass - FIDO2 protected account](/assets/img/posts/series/un-risque-une-mesure/2026-01-26-fido2-break-glass.jpg)
 
 ### Enrôler une clé FIDO2 sur un compte exclu
 
@@ -117,7 +117,7 @@ Toute activité sur un compte brise-glace doit être considérée comme un incid
 - toute modification du compte,
 - toute action d’administration réalisée avec ce compte.
 
-![Breakglass login - SOC alert](/assets/img/posts/series/un-risque-une-mesure/2026-01-26-soc-breakglass-account-activity.png)
+![Breakglass login - SOC alert](/assets/img/posts/series/un-risque-une-mesure/2026-01-26-soc-breakglass-account-activity.jpg)
 
 Ces événements doivent générer une alerte immédiate dans le SIEM, avec un délai de réaction de quelques minutes, pas de quelques heures.
 

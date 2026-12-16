@@ -20,8 +20,8 @@ scope:
   - Microsoft Entra Connect Sync
   - Hybrid Identity
   - Entra ID
-cover-img: "assets/img/posts/2026/05/news-entra-cover.png"
-thumbnail-img: "assets/img/posts/2026/05/hard-match-blocking-thumb.png"
+cover-img: "assets/img/posts/2026/05/news-entra-cover.jpg"
+thumbnail-img: "assets/img/posts/2026/05/hard-match-blocking-thumb.jpg"
 ---
 
 > À partir du **1er juin 2026**, Microsoft Entra ID bloque toute tentative de hard-match d'un objet synchronisé via Entra Connect Sync vers un compte cloud-managed qui détient un rôle Entra ID actif. L'annonce est disponible sur [la page What's New de Microsoft Entra](https://learn.microsoft.com/en-us/entra/fundamentals/whats-new).

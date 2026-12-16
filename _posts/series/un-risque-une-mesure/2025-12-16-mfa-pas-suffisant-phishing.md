@@ -6,7 +6,7 @@ tags: [series:un-risque-une-mesure, mfa, entra-id, identité, phishing, token]
 categories: [identite, entra-id]
 readtime: true
 comments: true
-cover-img: "assets/img/banners/banner5.png"
+cover-img: "assets/img/banners/banner5.jpg"
 thumbnail-img: "assets/img/posts/series/un-risque-une-mesure/2025-12-16-mfa-pas-suffisant-phishing.png"
 series: R1M
 series_order: 020

@@ -7,7 +7,7 @@ categories: [sharepoint, gouvernance]
 readtime: true
 comments: true
 cover-img: "assets/img/banners/banner-ops.png"
-thumbnail-img: "assets/img/posts/2025/12/2025-12-22-sharepoint-data-access-governance-site-permissions-users-report.png"
+thumbnail-img: "assets/img/posts/2025/12/2025-12-22-sharepoint-data-access-governance-site-permissions-users-report.jpg"
 featured: true
 featured_reason: "Astuce de la semaine."
 sidebar: true
