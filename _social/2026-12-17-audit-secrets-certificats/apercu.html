@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrousel d'essai : secrets Entra ID</title>
+<meta name="claude:search" content="Aperçu d'un carrousel LinkedIn de neuf slides sur l'audit des secrets et certificats des applications Entra ID, à faire défiler comme sur le fil LinkedIn. Fond bleu nuit, slides au format portrait, texte du post prêt à copier en dessous. Maquette de publication pour réseau social.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0F172A;--card:#1E293B;--line:#334155;--ink:#F1F5F9;--muted:#94A3B8;--blue:#3B82F6;--blue2:#93C5FD}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Open Sans','Segoe UI',sans-serif;overflow-x:clip}
+main{max-width:620px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:30px;line-height:1.1;font-weight:800;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 22px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;border-radius:14px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;aspect-ratio:4/5;scroll-snap-align:start;border-radius:14px;display:block}
+.nav{display:flex;align-items:center;justify-content:space-between;margin:14px 0 36px}
+button{font:600 15px 'Open Sans',sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 18px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+button.primary{background:var(--blue);border-color:var(--blue)}
+#count{color:var(--muted);font-variant-numeric:tabular-nums}
+h2{font-size:20px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;white-space:pre-wrap;font-size:15.5px}
+.foot{color:var(--muted);font-size:13px;margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Secrets et certificats Entra ID</h1>
+  <p class="sub">Carrousel LinkedIn d'essai, 9 slides, généré depuis l'article du blog.</p>
+
+  <div class="track" id="track" tabindex="0" aria-label="Slides du carrousel">
+    <img src="slides/slide-01.png" alt="Slide 1 : couverture">
+    <img src="slides/slide-02.png" alt="Slide 2 : le constat">
+    <img src="slides/slide-03.png" alt="Slide 3 : deux types d'objets">
+    <img src="slides/slide-04.png" alt="Slide 4 : technique de persistance">
+    <img src="slides/slide-05.png" alt="Slide 5 : inventaire">
+    <img src="slides/slide-06.png" alt="Slide 6 : remplacer les secrets">
+    <img src="slides/slide-07.png" alt="Slide 7 : app management policies">
+    <img src="slides/slide-08.png" alt="Slide 8 : surveiller">
+    <img src="slides/slide-09.png" alt="Slide 9 : le script">
+  </div>
+  <div class="nav">
+    <button id="prev" type="button">Précédente</button>
+    <span id="count">1 / 9</span>
+    <button id="next" type="button">Suivante</button>
+  </div>
+
+  <h2>Texte du post <button id="copy" class="primary" type="button">Copier</button></h2>
+  <div class="post" id="post">Beaucoup d'applications Entra ID s'authentifient avec un secret client valable un ou deux ans, stocké dans un fichier de configuration. Ces secrets sont rarement inventoriés.
+
+Un secret peut aussi être ajouté directement sur un service principal. Dans ce cas, il n'apparaît pas dans le blade App registrations. Cette technique de persistance a été documentée lors de l'attaque Solorigate.
+
+Dans le carrousel :
+- où se trouvent les credentials (applications et service principals) ;
+- ce qu'il faut relever pendant l'inventaire ;
+- les solutions sans secret : managed identity et fédération d'identité ;
+- les app management policies pour limiter les autres ;
+- une requête KQL pour repérer les ajouts de credentials.
+
+Le script d'audit PowerShell, en lecture seule, est dans l'article :
+https://blog.sebastienmiro.fr/outils/technique/entra-id-audit-secrets-certificats-applications/
+
+#EntraID #MicrosoftSecurity #SecuriteIdentite #Microsoft365</div>
+  <p class="foot">Le PDF à téléverser sur LinkedIn (format document) est dans le dépôt : _social/2026-12-17-audit-secrets-certificats/carrousel.pdf</p>
+</main>
+<script>
+{
+  const track = document.getElementById('track');
+  const imgs = [...track.querySelectorAll('img')];
+  const count = document.getElementById('count');
+  const idx = () => Math.round(track.scrollLeft / (track.clientWidth + 12));
+  const go = i => imgs[Math.max(0, Math.min(imgs.length - 1, i))].scrollIntoView({behavior: 'smooth', block: 'nearest', inline: 'start'});
+  document.getElementById('prev').addEventListener('click', () => go(idx() - 1));
+  document.getElementById('next').addEventListener('click', () => go(idx() + 1));
+  track.addEventListener('scroll', () => { count.textContent = (idx() + 1) + ' / ' + imgs.length; }, {passive: true});
+  addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(idx() - 1); if (e.key === 'ArrowRight') go(idx() + 1); });
+  const copy = document.getElementById('copy');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('post').textContent); copy.textContent = 'Copié'; }
+    catch { copy.textContent = 'Copie refusée'; }
+    setTimeout(() => { copy.textContent = 'Copier'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>

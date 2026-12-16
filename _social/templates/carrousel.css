@@ -1,0 +1,121 @@
+/* Gabarit carrousel LinkedIn — charte blog.sebastienmiro.fr
+   Format : 1080 x 1350 (4:5), une .slide par page */
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --navy: #0F172A;
+  --navy-2: #1E293B;
+  --navy-3: #334155;
+  --text: #F1F5F9;
+  --muted: #94A3B8;
+  --blue: #3B82F6;
+  --blue-light: #93C5FD;
+  --teal: #0085A1;
+  --red: #EF4444;
+  --red-bg: rgba(239, 68, 68, .12);
+  --green: #22C55E;
+  --amber: #F59E0B;
+}
+
+@page { size: 1080px 1350px; margin: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { background: #0b1120; }
+
+body {
+  font-family: 'Open Sans', 'Segoe UI', sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.slide {
+  width: 1080px;
+  height: 1350px;
+  position: relative;
+  overflow: hidden;
+  padding: 150px 84px 120px;
+  background:
+    radial-gradient(900px 600px at 110% -10%, rgba(59,130,246,.22), transparent 60%),
+    radial-gradient(700px 500px at -20% 110%, rgba(0,133,161,.18), transparent 60%),
+    var(--navy);
+  page-break-after: always;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Trame discrète */
+.slide::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(148,163,184,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148,163,184,.05) 1px, transparent 1px);
+  background-size: 54px 54px;
+  pointer-events: none;
+}
+.slide > * { position: relative; }
+
+/* En-tête et pied communs */
+.top {
+  position: absolute; top: 56px; left: 84px; right: 84px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 22px; font-weight: 600; color: var(--muted);
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand img { width: 44px; height: 44px; border-radius: 50%; background: #fff; }
+.count { font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+
+.bottom {
+  position: absolute; bottom: 52px; left: 84px; right: 84px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 21px; color: var(--muted);
+}
+.progress { height: 6px; background: var(--navy-3); border-radius: 3px; width: 360px; overflow: hidden; }
+.progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), var(--teal)); }
+.next { display: flex; align-items: center; gap: 10px; color: var(--blue-light); font-weight: 600; }
+
+/* Typo */
+.kicker {
+  font-size: 24px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--blue-light); margin-bottom: 26px;
+  display: flex; align-items: center; gap: 14px;
+}
+.kicker::before { content: ""; width: 40px; height: 4px; background: var(--blue); border-radius: 2px; }
+
+h1 { font-size: 66px; line-height: 1.12; font-weight: 800; letter-spacing: -.01em; }
+h2 { font-size: 58px; line-height: 1.14; font-weight: 800; letter-spacing: -.01em; margin-bottom: 40px; }
+p.lead { font-size: 33px; line-height: 1.5; color: #CBD5E1; }
+.hl { color: var(--blue-light); }
+.danger { color: #FCA5A5; }
+code, .mono { font-family: 'JetBrains Mono', Consolas, monospace; font-variant-ligatures: none; }
+p code, li code, .note code {
+  font-size: .86em; background: rgba(59,130,246,.15); color: var(--blue-light);
+  padding: 2px 10px; border-radius: 8px;
+}
+
+/* Blocs */
+.card {
+  background: rgba(30,41,59,.85);
+  border: 1px solid var(--navy-3);
+  border-radius: 24px;
+  padding: 36px 40px;
+}
+.card.red { border-color: rgba(239,68,68,.55); background: linear-gradient(180deg, rgba(239,68,68,.12), rgba(30,41,59,.85)); }
+
+.note {
+  margin-top: auto;
+  font-size: 28px; line-height: 1.45; color: #CBD5E1;
+  border-left: 6px solid var(--blue); padding: 6px 0 6px 28px;
+}
+.note.warn { border-color: var(--amber); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 22px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  padding: 10px 20px; border-radius: 999px;
+  background: rgba(59,130,246,.15); color: var(--blue-light); border: 1px solid rgba(59,130,246,.4);
+}
+
+.icon { width: 1em; height: 1em; flex: none; }

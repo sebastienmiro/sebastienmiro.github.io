@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carrousel — Secrets et certificats des applications Entra ID</title>
+<link rel="stylesheet" href="../templates/carrousel.css">
+<style>
+  /* 1. Couverture */
+  .cover h1 { font-size: 84px; line-height: 1.06; margin: 34px 0 30px; }
+  .cover .lead { max-width: 820px; }
+  .cover-art { position: absolute; right: 60px; top: 640px; width: 560px; height: 470px; }
+  .author { margin-top: auto; display: flex; align-items: center; gap: 24px; }
+  .author img { width: 104px; height: 104px; border-radius: 50%; border: 4px solid var(--blue); object-fit: cover; }
+  .author b { display: block; font-size: 32px; }
+  .author span { font-size: 25px; color: var(--muted); }
+
+  /* 2. Constat */
+  .file { margin-top: 50px; padding: 0; overflow: hidden; }
+  .file-bar { display: flex; align-items: center; gap: 12px; padding: 20px 30px; background: rgba(15,23,42,.7); font-size: 24px; color: var(--muted); border-bottom: 1px solid var(--navy-3); }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--navy-3); }
+  .file pre { font-size: 27px; line-height: 1.6; padding: 30px 36px; color: #CBD5E1; }
+  .k { color: var(--blue-light); } .s { color: #FCA5A5; }
+  .timeline { margin-top: auto; margin-bottom: 40px; }
+  .tl-bar { position: relative; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--blue) 0%, var(--blue) 70%, var(--amber) 88%, var(--red) 100%); margin: 0 14px; }
+  .tl-bar i { position: absolute; top: 50%; width: 30px; height: 30px; border-radius: 50%; transform: translate(-50%,-50%); border: 6px solid var(--navy); }
+  .tl-labels { display: flex; justify-content: space-between; margin-top: 30px; font-size: 25px; line-height: 1.4; }
+  .tl-labels div:last-child { text-align: right; }
+  .tl-labels b { display: block; font-size: 28px; }
+  .tl-mid { text-align: center; font-size: 25px; color: var(--muted); margin-top: -96px; margin-bottom: 70px; }
+
+  /* 3. Deux objets */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .obj h3 { font-size: 38px; margin: 22px 0 4px; }
+  .obj .sub { font-size: 25px; color: var(--muted); margin-bottom: 26px; }
+  .obj .props { display: flex; flex-direction: column; gap: 10px; margin-bottom: 30px; }
+  .obj .props code { font-size: 23px; background: rgba(15,23,42,.7); color: var(--blue-light); padding: 8px 14px; border-radius: 10px; align-self: flex-start; }
+  .obj .state { display: flex; gap: 14px; align-items: flex-start; font-size: 26px; line-height: 1.4; font-weight: 600; padding-top: 24px; border-top: 1px solid var(--navy-3); }
+  .obj .state .icon { font-size: 34px; margin-top: 2px; }
+  .obj .who { font-size: 24px; line-height: 1.45; color: #CBD5E1; margin-top: 22px; }
+  .obj-icon { width: 84px; height: 84px; border-radius: 22px; display: grid; place-items: center; background: rgba(59,130,246,.15); color: var(--blue-light); font-size: 48px; }
+  .red .obj-icon { background: var(--red-bg); color: #FCA5A5; }
+
+  /* 4. Chaîne d'attaque */
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step { display: flex; gap: 30px; align-items: center; padding: 30px 34px; }
+  .step .n { flex: none; width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; font-size: 32px; font-weight: 800; background: var(--blue); }
+  .step.red .n { background: var(--red); }
+  .step p { font-size: 30px; line-height: 1.38; }
+  .step p small { display: block; font-size: 24px; color: var(--muted); margin-top: 6px; }
+  .arrow { height: 34px; display: flex; justify-content: flex-start; padding-left: 69px; color: var(--navy-3); }
+  .arrow svg { width: 2px; height: 34px; }
+
+  /* 5. Checklist */
+  .checks { list-style: none; display: flex; flex-direction: column; gap: 26px; }
+  .checks li { display: flex; gap: 26px; align-items: center; padding: 34px 34px; }
+  .checks .ic { flex: none; width: 62px; height: 62px; border-radius: 16px; display: grid; place-items: center; font-size: 34px; }
+  .checks b { display: block; font-size: 30px; line-height: 1.3; margin-bottom: 6px; }
+  .checks span { font-size: 25px; line-height: 1.4; color: #CBD5E1; }
+
+  /* 6. Remplacer */
+  .rows { display: flex; flex-direction: column; gap: 20px; }
+  .row { display: grid; grid-template-columns: 1fr 56px 330px; align-items: center; gap: 18px; padding: 28px 32px; }
+  .row .sit b { display: block; font-size: 29px; }
+  .row .sit span { font-size: 23px; color: var(--muted); }
+  .row .to { color: var(--blue); font-size: 40px; display: grid; place-items: center; }
+  .pill { font-size: 26px; font-weight: 700; padding: 16px 20px; border-radius: 16px; text-align: center; line-height: 1.25; }
+  .pill.mi { background: rgba(34,197,94,.14); color: #86EFAC; border: 1px solid rgba(34,197,94,.4); }
+  .pill.wif { background: rgba(59,130,246,.15); color: var(--blue-light); border: 1px solid rgba(59,130,246,.45); }
+  .pill.cert { background: rgba(245,158,11,.13); color: #FCD34D; border: 1px solid rgba(245,158,11,.4); }
+
+  /* 7. Politiques */
+  .order { display: flex; flex-direction: column; gap: 18px; }
+  .order .item { display: flex; gap: 28px; align-items: center; padding: 32px 34px; }
+  .order .n { flex: none; font-size: 54px; font-weight: 800; color: var(--blue); width: 50px; text-align: center; }
+  .order p { font-size: 29px; line-height: 1.4; }
+  .order p small { display: block; font-size: 23px; color: var(--muted); margin-top: 4px; }
+  .lic { margin-top: auto; display: flex; gap: 20px; align-items: center; font-size: 26px; line-height: 1.4; padding: 24px 30px; }
+  .lic .icon { font-size: 40px; color: var(--amber); }
+
+  /* 8. Surveiller */
+  .ops { display: flex; flex-direction: column; gap: 16px; margin-bottom: 36px; }
+  .op { display: flex; gap: 18px; align-items: center; font-size: 26px; padding: 22px 28px; }
+  .op .tag { flex: none; font-size: 19px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 6px 14px; border-radius: 8px; }
+  .code { padding: 0; overflow: hidden; }
+  .code pre { font-size: 21px; line-height: 1.6; padding: 30px 34px; color: #E2E8F0; }
+  .code .kw { color: #C4B5FD; } .code .st { color: #FCA5A5; } .code .fn { color: #67E8F9; }
+
+  /* 9. CTA */
+  .cta { justify-content: center; }
+  .cta h2 { font-size: 72px; margin-bottom: 50px; }
+  .feat { list-style: none; display: flex; flex-direction: column; gap: 26px; margin-bottom: 60px; }
+  .feat li { display: flex; gap: 22px; align-items: center; font-size: 32px; }
+  .feat .icon { font-size: 40px; color: var(--green); }
+  .url { display: inline-flex; align-items: center; gap: 18px; font-size: 38px; font-weight: 700; padding: 26px 40px; border-radius: 20px; background: var(--blue); color: #fff; align-self: flex-start; }
+  .cta .author { margin-top: 90px; }
+</style>
+</head>
+<body>
+
+<!-- Pictogrammes -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-3 3.9M6.5 6.6C3.9 8.4 2.5 12 2.5 12S6 19 12 19a9.6 9.6 0 0 0 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></g></symbol>
+    <symbol id="i-app" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></g></symbol>
+    <symbol id="i-sp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z"/><circle cx="12" cy="10.5" r="2.4"/><path d="M8.3 16c.9-1.6 2.2-2.4 3.7-2.4s2.8.8 3.7 2.4"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/><path d="M10.5 11v5.5M13.5 11v5.5"/></g></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11M6.5 20.5h11M7.5 3.5c0 4.5 4.5 5.8 4.5 8.5s-4.5 4-4.5 8.5M16.5 3.5c0 4.5-4.5 5.8-4.5 8.5s4.5 4 4.5 8.5"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></g></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M12 3.5l8.5 4.5L12 12.5 3.5 8z"/><path d="M3.5 12L12 16.5 20.5 12"/><path d="M3.5 16L12 20.5 20.5 16"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5L19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4v.1"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- ============ 1. Couverture ============ -->
+<section class="slide cover">
+  <div class="top">
+    <div class="brand"><img src="../../assets/img/logo.png" alt="">blog.sebastienmiro.fr</div>
+    <div class="count">1 / 9</div>
+  </div>
+
+  <div><span class="chip">Entra ID · Applications</span></div>
+  <h1>Secrets et certificats des applications <span class="hl">Entra ID</span></h1>
+  <p class="lead">Comment en faire l'inventaire et réduire leur nombre dans un tenant.</p>
+
+  <!-- Illustration : certificat, clé et échéance -->
+  <svg class="cover-art" viewBox="0 0 560 470" fill="none">
+    <defs>
+      <linearGradient id="gCard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E293B"/><stop offset="1" stop-color="#172033"/></linearGradient>
+      <linearGradient id="gKey" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#0085A1"/></linearGradient>
+    </defs>
+    <!-- carte certificat -->
+    <g transform="rotate(-6 250 200)">
+      <rect x="40" y="40" width="400" height="270" rx="26" fill="url(#gCard)" stroke="#334155" stroke-width="3"/>
+      <rect x="76" y="84" width="200" height="16" rx="8" fill="#93C5FD" opacity=".85"/>
+      <rect x="76" y="124" width="290" height="12" rx="6" fill="#475569"/>
+      <rect x="76" y="154" width="250" height="12" rx="6" fill="#475569"/>
+      <rect x="76" y="184" width="270" height="12" rx="6" fill="#475569"/>
+      <circle cx="372" cy="250" r="34" fill="#0F172A" stroke="#3B82F6" stroke-width="5"/>
+      <path d="M356 250l11 11 21-22" stroke="#93C5FD" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <!-- clé -->
+    <g transform="translate(150 255) rotate(-18)">
+      <circle cx="70" cy="70" r="62" fill="#0F172A" stroke="url(#gKey)" stroke-width="22"/>
+      <circle cx="70" cy="70" r="20" fill="#0F172A" stroke="#334155" stroke-width="4"/>
+      <path d="M140 60h230v22H140z" fill="url(#gKey)"/>
+      <path d="M300 82h22v44h-22zM344 82h22v30h-22z" fill="#0085A1"/>
+    </g>
+    <!-- échéance -->
+    <g transform="translate(398 300)">
+      <rect x="0" y="0" width="156" height="156" rx="40" fill="#0F172A" stroke="#EF4444" stroke-width="5"/>
+      <circle cx="78" cy="78" r="44" stroke="#FCA5A5" stroke-width="8"/>
+      <path d="M78 52v28l18 12" stroke="#FCA5A5" stroke-width="8" stroke-linecap="round"/>
+    </g>
+  </svg>
+
+  <div class="author">
+    <img src="../../assets/img/author/sebastien-miro.jpg" alt="">
+    <div><b>Sébastien Miro, CISSP</b><span>Sécurité des identités et du cloud Microsoft</span></div>
+  </div>
+  <div class="bottom" style="justify-content:flex-end"><div class="next">Faire défiler <svg class="icon"><use href="#i-arrow"/></svg></div></div>
+</section>
+
+<!-- ============ 2. Constat ============ -->
+<section class="slide">
+  <div class="top"><div class="brand"><img src="../../assets/img/logo.png" alt="">blog.sebastienmiro.fr</div><div class="count">2 / 9</div></div>
+
+  <div class="kicker">Contexte</div>
+  <h2>Les secrets clients sont rarement suivis</h2>
+  <p class="lead">Beaucoup d'applications s'authentifient avec un secret client valable un ou deux ans, stocké dans un fichier de configuration. On s'en occupe souvent le jour où il expire et où une intégration cesse de fonctionner.</p>
+
+  <div class="card file">
+    <div class="file-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i>&nbsp; appsettings.json</div>
+<pre class="mono">{
+  <span class="k">"TenantId"</span>: "8f3c…",
+  <span class="k">"ClientId"</span>: "a41e…",
+  <span class="k">"ClientSecret"</span>: <span class="s">"Q~8xR•••••••••••••••"</span>
+}</pre>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-bar"><i style="left:0;background:var(--blue)"></i><i style="left:100%;background:var(--red)"></i></div>
+    <div class="tl-labels">
+      <div><b>Création du secret</b><span style="color:var(--muted)">durée choisie : 24 mois</span></div>
+      <div><b class="danger">Expiration</b><span style="color:var(--muted)">l'intégration ne fonctionne plus</span></div>
+    </div>
+  </div>
+
+  <div class="bottom"><div class="progress"><span style="width:22%"></span></div><div class="next">Suite <svg class="icon"><use href="#i-arrow"/></svg></div></div>
+</section>
+
+<!-- ============ 3. Deux objets ============ -->
+<section class="slide">
+  <div class="top"><div class="brand"><img src="../../assets/img/logo.png" alt="">blog.sebastienmiro.fr</div><div class="count">3 / 9</div></div>
+
+  <div class="kicker">Où les chercher</div>
+  <h2>Les credentials se trouvent sur deux types d'objets</h2>
+
+  <div class="two">
+    <div class="card obj">
+      <div class="obj-icon"><svg class="icon"><use href="#i-app"/></svg></div>
+      <h3>Application</h3>
+      <div class="sub">App registration</div>
+      <div class="props"><code>passwordCredentials</code><code>keyCredentials</code></div>
+      <div class="state" style="color:#86EFAC"><svg class="icon"><use href="#i-check"/></svg>Visible dans le blade App registrations</div>
+      <div class="who">Ajoutés par les développeurs et les admins, depuis le portail ou l'IaC.</div>
+    </div>
+    <div class="card obj red">
+      <div class="obj-icon"><svg class="icon"><use href="#i-sp"/></svg></div>
+      <h3>Service principal</h3>
+      <div class="sub">Enterprise app</div>
+      <div class="props"><code>passwordCredentials</code><code>keyCredentials</code></div>
+      <div class="state" style="color:#FCA5A5"><svg class="icon"><use href="#i-eye-off"/></svg>Absent du blade App registrations</div>
+      <div class="who">Ajoutés par le portail pour les applications SAML. Un attaquant peut aussi en ajouter.</div>
+    </div>
+  </div>
+
+  <p class="note">L'audit doit couvrir les deux.</p>
+
+  <div class="bottom"><div class="progress"><span style="width:33%"></span></div><div class="next">Suite <svg class="icon"><use href="#i-arrow"/></svg></div></div>
+</section>
+
+<!-- ============ 4. Persistance ============ -->
+<section class="slide">
+  <div class="top"><div class="brand"><img src="../../assets/img/logo.png" alt="">blog.sebastienmiro.fr</div><div class="count">4 / 9</div></div>
+
+  <div class="kicker">Le risque</div>
+  <h2>Une technique de persistance documentée lors de Solorigate</h2>
+
+  <div class="steps">
+    <div class="card step"><div class="n">1</div><p>L'attaquant obtient le rôle <b>Application Administrator</b><small>ou une app qui a la permission Application.ReadWrite.All</small></p></div>
+    <div class="arrow"><svg viewBox="0 0 2 34"><path d="M1 0v34" stroke="#475569" stroke-width="2" stroke-dasharray="5 5"/></svg></div>
+    <div class="card step red"><div class="n">2</div><p>Il ajoute un secret sur un <b>service principal qui existe déjà</b><small>et qui a des permissions élevées</small></p></div>
+    <div class="arrow"><svg viewBox="0 0 2 34"><path d="M1 0v34" stroke="#475569" stroke-width="2" stroke-dasharray="5 5"/></svg></div>
+    <div class="card step"><div class="n">3</div><p>Il s'authentifie avec ce secret<small>flux client credentials, sans utilisateur</small></p></div>
+    <div class="arrow"><svg viewBox="0 0 2 34"><path d="M1 0v34" stroke="#475569" stroke-width="2" stroke-dasharray="5 5"/></svg></div>
+    <div class="card step red"><div class="n">4</div><p>Il obtient les <b>permissions applicatives</b> du service principal<small>Mail.Read, Directory.ReadWrite.All…</small></p></div>
+  </div>
+
+  <p class="note warn">Aucun nouvel objet n'est créé dans le tenant.</p>
+
+  <div class="bottom"><div class="progress"><span style="width:44%"></span></div><div class="next">Suite <svg class="icon"><use href="#i-arrow"/></svg></div></div>
+</section>
+
+<!-- ============ 5. Inventaire ============ -->
+<section class="slide">
+  <div class="top"><div class="brand"><img src="../../assets/img/logo.png" alt="">blog.sebastienmiro.fr</div><div class="count">5 / 9</div></div>
+
+  <div class="kicker">Étape 1 · Inventaire</div>
+  <h2>Ce qu'il faut relever</h2>
+
+  <ul class="checks">
+    <li class="card"><div class="ic" style="background:var(--red-bg);color:#FCA5A5"><svg class="icon"><use href="#i-trash"/></svg></div><div><b>Les credentials expirés</b><span>À supprimer. L'application n'est souvent plus utilisée.</span></div></li>
+    <li class="card"><div class="ic" style="background:rgba(245,158,11,.13);color:#FCD34D"><svg class="icon"><use href="#i-clock"/></svg></div><div><b>Ceux qui expirent bientôt</b><span>Pour planifier leur renouvellement.</span></div></li>
+    <li class="card"><div class="ic" style="background:rgba(59,130,246,.15);color:var(--blue-light)"><svg class="icon"><use href="#i-hourglass"/></svg></div><div><b>Les durées de vie de plus de 12 mois</b><span>Au-delà, la rotation est rarement faite.</span></div></li>
+    <li class="card"><div class="ic" style="background:var(--red-bg);color:#FCA5A5"><svg class="icon"><use href="#i-search"/></svg></div><div><b>Les secrets sur des service principals non SAML</b><span>À vérifier un par un.</span></div></li>
+    <li class="card"><div class="ic" style="background:rgba(59,130,246,.15);color:var(--blue-light)"><svg class="icon"><use href="#i-layers"/></svg></div><div><b>Plusieurs secrets actifs sur une application</b><span>L'ancien n'a pas été supprimé après la rotation.</span></div></li>
+  </ul>
+
+  <div class="bottom"><div class="progress"><span style="width:55%"></span></div><div class="next">Suite <svg class="icon"><use href="#i-arrow"/></svg></div></div>
+</section>
+
+<!-- ============ 6. Remplacer ============ -->
+<section class="slide">
+  <div class="top"><div class="brand"><img src="../../assets/img/logo.png" alt="">blog.sebastienmiro.fr</div><div class="count">6 / 9</div></div>
+
+  <div class="kicker">Étape 2 · Sans secret</div>
+  <h2>Remplacer les secrets quand c'est possible</h2>
+
+  <div class="rows">
+    <div class="card row"><div class="sit"><b>Workload dans Azure</b><span>Function, App Service, VM, Automation</span></div><div class="to"><svg class="icon"><use href="#i-arrow"/></svg></div><div class="pill mi">Managed identity</div></div>
+    <div class="card row"><div class="sit"><b>Pipeline CI/CD</b><span>GitHub Actions, Azure DevOps, GitLab</span></div><div class="to"><svg class="icon"><use href="#i-arrow"/></svg></div><div class="pill wif">Fédération d'identité</div></div>
+    <div class="card row"><div class="sit"><b>Kubernetes, AWS, GCP</b><span>AKS ou autre cloud</span></div><div class="to"><svg class="icon"><use href="#i-arrow"/></svg></div><div class="pill wif">Fédération d'identité</div></div>
+    <div class="card row"><div class="sit"><b>Script ou serveur hors Azure</b><span>On-premises</span></div><div class="to"><svg class="icon"><use href="#i-arrow"/></svg></div><div class="pill cert">Certificat, clé non exportable</div></div>
+  </div>
+
+  <p class="note">Avec la fédération, l'application accepte un jeton émis par GitHub pour un dépôt et un environnement précis. Il n'y a plus de secret à stocker.</p>
+
+  <div class="bottom"><div class="progress"><span style="width:66%"></span></div><div class="next">Suite <svg class="icon"><use href="#i-arrow"/></svg></div></div>
+</section>
+
+<!-- ============ 7. Politiques ============ -->
+<section class="slide">
+  <div class="top"><div class="brand"><img src="../../assets/img/logo.png" alt="">blog.sebastienmiro.fr</div><div class="count">7 / 9</div></div>
+
+  <div class="kicker">Étape 3 · Politiques</div>
+  <h2>Limiter les secrets restants avec les app management policies</h2>
+
+  <div class="order">
+    <div class="card item"><div class="n">1</div><p>Limiter la durée de vie des secrets et des certificats<small>pour les nouvelles applications</small></p></div>
+    <div class="card item"><div class="n">2</div><p>Interdire les secrets personnalisés<small><code>customPasswordAddition</code></small></p></div>
+    <div class="card item"><div class="n">3</div><p>Interdire les secrets pour les nouvelles applications<small>avec une politique d'exception pour celles qui en ont besoin</small></p></div>
+    <div class="card item"><div class="n">4</div><p>Traiter les applications existantes<small>à partir de l'inventaire</small></p></div>
+  </div>
+
+  <div class="card lic"><svg class="icon"><use href="#i-warn"/></svg><div>Licence nécessaire : <b>Microsoft Entra Workload ID Premium</b></div></div>
+
+  <div class="bottom"><div class="progress"><span style="width:77%"></span></div><div class="next">Suite <svg class="icon"><use href="#i-arrow"/></svg></div></div>
+</section>
+
+<!-- ============ 8. Surveiller ============ -->
+<section class="slide">
+  <div class="top"><div class="brand"><img src="../../assets/img/logo.png" alt="">blog.sebastienmiro.fr</div><div class="count">8 / 9</div></div>
+
+  <div class="kicker">Surveiller</div>
+  <h2>Repérer les ajouts de credentials dans les journaux d'audit</h2>
+
+  <div class="ops">
+    <div class="card op"><span class="tag" style="background:rgba(59,130,246,.15);color:var(--blue-light)">Application</span><code style="font-size:23px">Update application – Certificates and secrets management</code></div>
+    <div class="card op red"><span class="tag" style="background:var(--red-bg);color:#FCA5A5">Service principal</span><code style="font-size:23px">Add service principal credentials</code></div>
+  </div>
+
+  <div class="card code">
+    <div class="file-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i>&nbsp; Log Analytics / Sentinel · KQL</div>
+<pre class="mono">AuditLogs
+| <span class="kw">where</span> TimeGenerated > <span class="fn">ago</span>(30d)
+| <span class="kw">where</span> OperationName == <span class="st">"Add service principal credentials"</span>
+    <span class="kw">or</span> OperationName <span class="kw">has</span> <span class="st">"Certificates and secrets management"</span>
+| <span class="kw">extend</span> Target = <span class="fn">tostring</span>(TargetResources[0].displayName)
+| <span class="kw">project</span> TimeGenerated, OperationName, Target, Result</pre>
+  </div>
+
+  <p class="note">Un credential ajouté par un utilisateur sur un service principal non SAML doit être vérifié.</p>
+
+  <div class="bottom"><div class="progress"><span style="width:88%"></span></div><div class="next">Suite <svg class="icon"><use href="#i-arrow"/></svg></div></div>
+</section>
+
+<!-- ============ 9. Article ============ -->
+<section class="slide cta">
+  <div class="top"><div class="brand"><img src="../../assets/img/logo.png" alt="">blog.sebastienmiro.fr</div><div class="count">9 / 9</div></div>
+
+  <div class="kicker">Le script d'audit</div>
+  <h2>Le script complet est dans l'article</h2>
+
+  <ul class="feat">
+    <li><svg class="icon"><use href="#i-check"/></svg>PowerShell et Microsoft Graph, en lecture seule</li>
+    <li><svg class="icon"><use href="#i-check"/></svg>Applications et service principals</li>
+    <li><svg class="icon"><use href="#i-check"/></svg>Export CSV avec un statut par credential</li>
+    <li><svg class="icon"><use href="#i-check"/></svg>Service principals Microsoft exclus</li>
+  </ul>
+
+  <div class="url">blog.sebastienmiro.fr <svg class="icon"><use href="#i-arrow"/></svg></div>
+
+  <div class="author">
+    <img src="../../assets/img/author/sebastien-miro.jpg" alt="">
+    <div><b>Sébastien Miro, CISSP</b><span>Sécurité des identités et du cloud Microsoft</span></div>
+  </div>
+  <div class="bottom"><div class="progress"><span style="width:100%"></span></div><div></div></div>
+</section>
+
+</body>
+</html>
