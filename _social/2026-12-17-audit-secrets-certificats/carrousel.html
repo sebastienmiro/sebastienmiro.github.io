@@ -270,10 +270,10 @@
   <h2>Remplacer les secrets quand c'est possible</h2>
 
   <div class="rows">
-    <div class="card row"><div class="sit"><b>Workload dans Azure</b><span>Function, App Service, VM, Automation</span></div><div class="to"><svg class="icon"><use href="#i-arrow"/></svg></div><div class="pill mi">Managed identity</div></div>
+    <div class="card row"><div class="sit"><b>Application hébergée dans Azure</b><span>Function, App Service, VM, Automation</span></div><div class="to"><svg class="icon"><use href="#i-arrow"/></svg></div><div class="pill mi">Managed identity</div></div>
     <div class="card row"><div class="sit"><b>Pipeline CI/CD</b><span>GitHub Actions, Azure DevOps, GitLab</span></div><div class="to"><svg class="icon"><use href="#i-arrow"/></svg></div><div class="pill wif">Fédération d'identité</div></div>
-    <div class="card row"><div class="sit"><b>Kubernetes, AWS, GCP</b><span>AKS ou autre cloud</span></div><div class="to"><svg class="icon"><use href="#i-arrow"/></svg></div><div class="pill wif">Fédération d'identité</div></div>
-    <div class="card row"><div class="sit"><b>Script ou serveur hors Azure</b><span>On-premises</span></div><div class="to"><svg class="icon"><use href="#i-arrow"/></svg></div><div class="pill cert">Certificat, clé non exportable</div></div>
+    <div class="card row"><div class="sit"><b>Kubernetes, AWS, GCP</b><span>AKS ou un autre cloud</span></div><div class="to"><svg class="icon"><use href="#i-arrow"/></svg></div><div class="pill wif">Fédération d'identité</div></div>
+    <div class="card row"><div class="sit"><b>Script ou serveur hors Azure</b><span>En local</span></div><div class="to"><svg class="icon"><use href="#i-arrow"/></svg></div><div class="pill cert">Certificat, clé non exportable</div></div>
   </div>
 
   <p class="note">Avec la fédération, l'application accepte un jeton émis par GitHub pour un dépôt et un environnement précis. Il n'y a plus de secret à stocker.</p>
