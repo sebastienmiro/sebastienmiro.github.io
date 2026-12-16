@@ -1,0 +1,241 @@
+# Liste noire du blog
+#
+# Formulations à ne pas utiliser dans les articles, les carrousels et les posts LinkedIn.
+# Le script _editorial/lint.py vérifie ces règles. Le code (blocs ``` et `inline`), les URL
+# et les balises Liquid ne sont pas vérifiés.
+#
+# Champs de chaque règle :
+#   motif       expression régulière, insensible à la casse
+#   niveau      bloquant (à corriger) ou avertissement (à vérifier à la main)
+#   remplacer   ce qu'on écrit à la place
+#   exemple     (facultatif) cas réel refusé
+#   sauf        (facultatif) expressions qui, si elles couvrent la correspondance, l'autorisent
+#
+# Pour ajouter une règle depuis le téléphone : copier un bloc existant, modifier, commiter.
+
+calques:
+  - motif: '\badress(er|e|ent|é|ée|és|ées)\s+(un|le|ce|les|ces|des|la|cette)\s+(risque|problème|sujet|besoin|menace|question)'
+    niveau: bloquant
+    remplacer: 'traiter, répondre à, couvrir'
+  - motif: '\bfai(re|t|it|sait)\s+(du\s+)?sens\b'
+    niveau: bloquant
+    remplacer: 'avoir du sens, être logique'
+  - motif: '\ben termes de\b'
+    niveau: bloquant
+    remplacer: 'en matière de, pour, côté'
+  - motif: '\bimpact(er|é|ée|és|ées|e|ent|ant)\b'
+    niveau: bloquant
+    remplacer: 'toucher, affecter, avoir un effet sur'
+  - motif: '\bdélivr(er|e|ent|é|ée|és|ées)\b'
+    niveau: bloquant
+    remplacer: 'fournir, livrer, apporter'
+  - motif: '\bsupport(e|ent|é|ée|és|ées|er)\s+(par|le|la|les|des|l'')'
+    niveau: avertissement
+    remplacer: 'prendre en charge, être compatible avec'
+  - motif: '\bopportunités?\b'
+    niveau: avertissement
+    remplacer: 'possibilité, occasion'
+  - motif: '\bau final\b'
+    niveau: bloquant
+    remplacer: 'finalement, au bout du compte'
+  - motif: '\b(être|est|sont|était)\s+en charge de\b'
+    niveau: bloquant
+    remplacer: 'être chargé de, être responsable de, gérer'
+  - motif: '\biniti(er|e|ent|é|ée|és|ées)\s+(une|la|le|un)\s+(connexion|session|requête|authentification|demande)'
+    niveau: bloquant
+    remplacer: 'lancer, ouvrir, démarrer'
+  - motif: '\béligibles?\b'
+    niveau: avertissement
+    remplacer: 'concerné, admissible, qui peut bénéficier de'
+  - motif: '\bconsistant(e|es|s)?\b'
+    niveau: avertissement
+    remplacer: 'cohérent'
+  - motif: '\bdéfinitivement\b'
+    niveau: avertissement
+    remplacer: 'certainement, sans aucun doute (sauf au sens de « pour toujours »)'
+  - motif: '\bdigital(e|es|aux)?\b'
+    niveau: bloquant
+    remplacer: 'numérique'
+  - motif: '\bchalleng(er|e|é)\b'
+    niveau: bloquant
+    remplacer: 'remettre en question, mettre à l''épreuve'
+  - motif: '\bsur une base (quotidienne|régulière|hebdomadaire|mensuelle)\b'
+    niveau: bloquant
+    remplacer: 'chaque jour, régulièrement, chaque semaine'
+  - motif: '\bà date\b'
+    niveau: bloquant
+    remplacer: 'à ce jour, actuellement'
+  - motif: '\bprocess\b'
+    niveau: bloquant
+    remplacer: 'processus, procédure'
+  - motif: '\b(versus|vs\.?)\s'
+    niveau: avertissement
+    remplacer: 'face à, ou, comparé à'
+  - motif: '\bnotez que\b'
+    niveau: bloquant
+    remplacer: '(supprimer, ou « à noter : »)'
+  - motif: '\bgard(ez|er) (à l''esprit|en tête)\b'
+    niveau: bloquant
+    remplacer: '(supprimer, ou reformuler en fait)'
+  - motif: '\bplong(eons|er|ez) (dans|au cœur)\b'
+    niveau: bloquant
+    remplacer: '(supprimer)'
+  - motif: '\bà l''échelle\b'
+    niveau: avertissement
+    remplacer: 'sur un grand nombre de, pour tout le tenant'
+  - motif: '\bbest practices?\b'
+    niveau: bloquant
+    remplacer: 'bonnes pratiques, recommandations'
+  - motif: '\bout of the box\b'
+    niveau: bloquant
+    remplacer: 'par défaut, sans configuration'
+  - motif: '\b(satisfai(re|t|te|tes|sant)|satisfont)\s+(la|les|une|cette|ces)\s+(politique|condition|exigence)'
+    niveau: bloquant
+    remplacer: 'remplir la condition, respecter la politique'
+    exemple: '« l''utilisateur satisfait la politique »'
+
+vocabulaire:
+  - motif: '\bcredentials?\b'
+    niveau: bloquant
+    remplacer: 'identifiant(s)'
+    sauf:
+      - 'client credentials'
+      - 'leaked credentials'
+      - 'add service principal credentials'
+      - 'credentials? (de|du) flux'
+  - motif: '\bsecrets? clients?\b'
+    niveau: bloquant
+    remplacer: 'client secret'
+    exemple: '« Les secrets clients sont rarement suivis »'
+  - motif: '\bblade\b'
+    niveau: bloquant
+    remplacer: 'page, menu'
+  - motif: '\bidentités? non[- ]humaines?\b'
+    niveau: avertissement
+    remplacer: 'applications et service principals, comptes de service'
+  - motif: '\bla pile (microsoft|de sécurité|technique)\b'
+    niveau: bloquant
+    remplacer: 'les outils Microsoft, les produits'
+  - motif: '\bon[- ]premises?\b'
+    niveau: avertissement
+    remplacer: 'en local, sur site (sauf nom de produit)'
+  - motif: '\bworkloads?\b'
+    niveau: avertissement
+    remplacer: 'application, service, charge de travail (sauf « workload identity »)'
+    sauf:
+      - 'workload id'
+      - 'workload identit'
+
+effets-de-style:
+  - motif: '\bce n''est (pas|plus) .{1,80}, c''est\b'
+    niveau: bloquant
+    remplacer: 'dire directement ce que c''est'
+  - motif: '\bpas seulement .{1,80}, mais (aussi|surtout)\b'
+    niveau: avertissement
+    remplacer: 'deux phrases simples'
+  - motif: '\bc''est (précisément|exactement|justement) (là|ici|ce) '
+    niveau: bloquant
+    remplacer: '(supprimer)'
+  - motif: '\bet c''est là que\b'
+    niveau: bloquant
+    remplacer: '(supprimer)'
+  - motif: '\bmérite (qu''on s''y arrête|d''être|qu''on)'
+    niveau: bloquant
+    remplacer: '(supprimer)'
+  - motif: '\b(réellement|véritablement|véritables?)\b'
+    niveau: bloquant
+    remplacer: '(supprimer)'
+  - motif: '\b(angles? morts?|limites structurelles)\b'
+    niveau: bloquant
+    remplacer: 'ce que l''outil ne couvre pas, les cas non traités'
+    sauf:
+      - 'angles-morts'
+  - motif: '\?\s+parce que\b'
+    niveau: bloquant
+    remplacer: 'affirmation directe, sans question rhétorique'
+  - motif: '\b(la|une) (vraie|bonne) question\b'
+    niveau: bloquant
+    remplacer: '(supprimer)'
+  - motif: '\bla question n''est (pas|plus)\b'
+    niveau: bloquant
+    remplacer: '(supprimer)'
+  - motif: '\b(la réponse|le constat|le principe) est simple\b'
+    niveau: bloquant
+    remplacer: '(supprimer)'
+  - motif: '\bdans un monde où\b'
+    niveau: bloquant
+    remplacer: '(supprimer)'
+  - motif: '\bn''a jamais été aussi\b'
+    niveau: bloquant
+    remplacer: '(supprimer)'
+  - motif: '\bà l''heure où\b'
+    niveau: avertissement
+    remplacer: 'aujourd''hui, depuis que'
+  - motif: '\b(spoiler|bref|en un mot)\s*[:,]'
+    niveau: bloquant
+    remplacer: '(supprimer)'
+  - motif: '\b(décortiqu|zoom sur|focus sur|tour d''horizon)'
+    niveau: bloquant
+    remplacer: 'un verbe descriptif (décrire, présenter, expliquer)'
+  - motif: '\bil est (important|essentiel|crucial) de (noter|souligner|comprendre)\b'
+    niveau: bloquant
+    remplacer: '(supprimer, énoncer le fait)'
+  - motif: '\b(la clé|le nerf de la guerre|la pierre angulaire|clé de voûte)\b'
+    niveau: avertissement
+    remplacer: '(supprimer, énoncer le fait)'
+  - motif: '\bque personne ne\b'
+    niveau: avertissement
+    remplacer: 'rarement, peu'
+    exemple: '« Des secrets valables deux ans, que personne ne suit »'
+  - motif: '\bfaux sentiment de sécurité\b'
+    niveau: avertissement
+    remplacer: 'décrire ce qui n''est pas couvert'
+  - motif: ' — '
+    niveau: avertissement
+    remplacer: 'virgule, deux-points ou parenthèses'
+
+marketing:
+  - motif: '\borganisations?\b'
+    niveau: avertissement
+    remplacer: 'entreprise, environnement (sauf au sens d''organiser)'
+  - motif: '\benjeux?\b'
+    niveau: bloquant
+    remplacer: 'contraintes, implications, risque'
+  - motif: '\bstratégiques?\b'
+    niveau: bloquant
+    remplacer: '(supprimer, ou préciser)'
+  - motif: '\bvision\b'
+    niveau: bloquant
+    remplacer: '(préciser)'
+  - motif: '\btransformation\b'
+    niveau: avertissement
+    remplacer: '(préciser)'
+  - motif: '\bparadigme\b'
+    niveau: bloquant
+    remplacer: '(préciser)'
+  - motif: '\bleviers?\b'
+    niveau: bloquant
+    remplacer: 'moyen, mesure, réglage'
+  - motif: '\b(game[- ]changer|révolution(ne|naire)?|incontournables?)\b'
+    niveau: bloquant
+    remplacer: '(supprimer)'
+  - motif: '\b(puissant|robuste|crucial|indispensable)(e|es|s)?\b'
+    niveau: avertissement
+    remplacer: '(préciser ce que fait l''outil)'
+  - motif: '\b(en toute simplicité|sans effort|en quelques clics)\b'
+    niveau: bloquant
+    remplacer: '(supprimer)'
+  - motif: '\bécosystème\b'
+    niveau: avertissement
+    remplacer: 'environnement, produits'
+  - motif: '\bboost(er|e|é)\b'
+    niveau: bloquant
+    remplacer: 'améliorer, augmenter'
+
+adresse:
+  - motif: '\b(tu|toi|ton|ta|tes)\b'
+    niveau: avertissement
+    remplacer: 'tournure impersonnelle (« on », infinitif)'
+  - motif: '\b(vous|votre|vos)\b'
+    niveau: avertissement
+    remplacer: 'tournure impersonnelle (« on », infinitif)'
