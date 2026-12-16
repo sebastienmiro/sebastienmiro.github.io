@@ -196,7 +196,7 @@
   <div class="top"><div class="brand"><img src="../../assets/img/logo.png" alt="">blog.sebastienmiro.fr</div><div class="count">3 / 9</div></div>
 
   <div class="kicker">Où les chercher</div>
-  <h2>Les credentials se trouvent sur deux types d'objets</h2>
+  <h2>Les identifiants se trouvent sur deux types d'objets</h2>
 
   <div class="two">
     <div class="card obj">
@@ -204,7 +204,7 @@
       <h3>Application</h3>
       <div class="sub">App registration</div>
       <div class="props"><code>passwordCredentials</code><code>keyCredentials</code></div>
-      <div class="state" style="color:#86EFAC"><svg class="icon"><use href="#i-check"/></svg>Visible dans le blade App registrations</div>
+      <div class="state" style="color:#86EFAC"><svg class="icon"><use href="#i-check"/></svg>Visible dans la page App registrations</div>
       <div class="who">Ajoutés par les développeurs et les admins, depuis le portail ou l'IaC.</div>
     </div>
     <div class="card obj red">
@@ -212,7 +212,7 @@
       <h3>Service principal</h3>
       <div class="sub">Enterprise app</div>
       <div class="props"><code>passwordCredentials</code><code>keyCredentials</code></div>
-      <div class="state" style="color:#FCA5A5"><svg class="icon"><use href="#i-eye-off"/></svg>Absent du blade App registrations</div>
+      <div class="state" style="color:#FCA5A5"><svg class="icon"><use href="#i-eye-off"/></svg>Absent de la page App registrations</div>
       <div class="who">Ajoutés par le portail pour les applications SAML. Un attaquant peut aussi en ajouter.</div>
     </div>
   </div>
@@ -252,7 +252,7 @@
   <h2>Ce qu'il faut relever</h2>
 
   <ul class="checks">
-    <li class="card"><div class="ic" style="background:var(--red-bg);color:#FCA5A5"><svg class="icon"><use href="#i-trash"/></svg></div><div><b>Les credentials expirés</b><span>À supprimer. L'application n'est souvent plus utilisée.</span></div></li>
+    <li class="card"><div class="ic" style="background:var(--red-bg);color:#FCA5A5"><svg class="icon"><use href="#i-trash"/></svg></div><div><b>Les identifiants expirés</b><span>À supprimer. L'application n'est souvent plus utilisée.</span></div></li>
     <li class="card"><div class="ic" style="background:rgba(245,158,11,.13);color:#FCD34D"><svg class="icon"><use href="#i-clock"/></svg></div><div><b>Ceux qui expirent bientôt</b><span>Pour planifier leur renouvellement.</span></div></li>
     <li class="card"><div class="ic" style="background:rgba(59,130,246,.15);color:var(--blue-light)"><svg class="icon"><use href="#i-hourglass"/></svg></div><div><b>Les durées de vie de plus de 12 mois</b><span>Au-delà, la rotation est rarement faite.</span></div></li>
     <li class="card"><div class="ic" style="background:var(--red-bg);color:#FCA5A5"><svg class="icon"><use href="#i-search"/></svg></div><div><b>Les secrets sur des service principals non SAML</b><span>À vérifier un par un.</span></div></li>
@@ -305,7 +305,7 @@
   <div class="top"><div class="brand"><img src="../../assets/img/logo.png" alt="">blog.sebastienmiro.fr</div><div class="count">8 / 9</div></div>
 
   <div class="kicker">Surveiller</div>
-  <h2>Repérer les ajouts de credentials dans les journaux d'audit</h2>
+  <h2>Repérer les ajouts d'identifiants dans les journaux d'audit</h2>
 
   <div class="ops">
     <div class="card op"><span class="tag" style="background:rgba(59,130,246,.15);color:var(--blue-light)">Application</span><code style="font-size:23px">Update application – Certificates and secrets management</code></div>
@@ -322,7 +322,7 @@
 | <span class="kw">project</span> TimeGenerated, OperationName, Target, Result</pre>
   </div>
 
-  <p class="note">Un credential ajouté par un utilisateur sur un service principal non SAML doit être vérifié.</p>
+  <p class="note">Un identifiant ajouté par un utilisateur sur un service principal non SAML doit être vérifié.</p>
 
   <div class="bottom"><div class="progress"><span style="width:88%"></span></div><div class="next">Suite <svg class="icon"><use href="#i-arrow"/></svg></div></div>
 </section>
@@ -337,7 +337,7 @@
   <ul class="feat">
     <li><svg class="icon"><use href="#i-check"/></svg>PowerShell et Microsoft Graph, en lecture seule</li>
     <li><svg class="icon"><use href="#i-check"/></svg>Applications et service principals</li>
-    <li><svg class="icon"><use href="#i-check"/></svg>Export CSV avec un statut par credential</li>
+    <li><svg class="icon"><use href="#i-check"/></svg>Export CSV avec un statut par identifiant</li>
     <li><svg class="icon"><use href="#i-check"/></svg>Service principals Microsoft exclus</li>
   </ul>
 

@@ -144,7 +144,7 @@ L'ordre de déploiement que je recommande :
 3. **Interdire les secrets** (`passwordAddition`) pour les nouvelles applications, avec une politique d'exception pour les applications qui en ont besoin.
 4. Traiter les applications existantes à partir de l'inventaire.
 
-## Détecter les ajouts de secrets et de certificats
+## Détecter les ajouts d'identifiants
 
 En plus des politiques, il faut surveiller les ajouts. Dans les journaux d'audit Entra ID, deux opérations sont concernées :
 
@@ -178,9 +178,9 @@ Le script lit les applications et les service principals du tenant, ignore les s
 .SYNOPSIS
     Inventaire des secrets et certificats des applications et service principals Entra ID.
 .PARAMETER ExpiringInDays
-    Seuil (en jours) pour signaler un credential proche de l'expiration.
+    Seuil (en jours) pour signaler un identifiant proche de l'expiration.
 .PARAMETER MaxLifetimeDays
-    Durée de vie au-delà de laquelle un credential est signalé comme excessif.
+    Durée de vie au-delà de laquelle un identifiant est signalé comme excessif.
 #>
 param(
     [int]$ExpiringInDays  = 30,

@@ -51,14 +51,14 @@ h2{font-size:20px;margin:0 0 12px;display:flex;justify-content:space-between;ali
   <h2>Texte du post <button id="copy" class="primary" type="button">Copier</button></h2>
   <div class="post" id="post">Beaucoup d'applications Entra ID s'authentifient avec un client secret valable un ou deux ans, stocké dans un fichier de configuration. Ces secrets sont rarement inventoriés.
 
-Un secret peut aussi être ajouté directement sur un service principal. Dans ce cas, il n'apparaît pas dans le blade App registrations. Cette technique de persistance a été documentée lors de l'attaque Solorigate.
+Un secret peut aussi être ajouté directement sur un service principal. Dans ce cas, il n'apparaît pas dans la page App registrations. Cette technique de persistance a été documentée lors de l'attaque Solorigate.
 
 Dans le carrousel :
-- où se trouvent les credentials (applications et service principals) ;
+- où se trouvent les identifiants (applications et service principals) ;
 - ce qu'il faut relever pendant l'inventaire ;
 - les solutions sans secret : managed identity et fédération d'identité ;
 - les app management policies pour limiter les autres ;
-- une requête KQL pour repérer les ajouts de credentials.
+- une requête KQL pour repérer les ajouts d'identifiants.
 
 Le script d'audit PowerShell, en lecture seule, est dans l'article :
 https://blog.sebastienmiro.fr/outils/technique/entra-id-audit-secrets-certificats-applications/
