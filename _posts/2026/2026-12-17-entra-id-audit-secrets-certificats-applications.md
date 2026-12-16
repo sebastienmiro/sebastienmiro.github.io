@@ -24,7 +24,7 @@ cover-img: "assets/img/posts/2026/05/news-entra-cover.png"
 thumbnail-img: "assets/img/posts/2026/12/audit-secrets-certificats-thumb.png"
 ---
 
-Beaucoup d'applications enregistrées dans Entra ID s'authentifient avec un secret client valable un ou deux ans, stocké dans un fichier de configuration. Ces secrets sont rarement inventoriés. On s'en occupe souvent le jour où l'un d'eux expire et où une intégration cesse de fonctionner.
+Beaucoup d'applications enregistrées dans Entra ID s'authentifient avec un client secret valable un ou deux ans, stocké dans un fichier de configuration. Ces secrets sont rarement inventoriés. On s'en occupe souvent le jour où l'un d'eux expire et où une intégration cesse de fonctionner.
 
 Cet article explique comment faire l'inventaire des secrets et certificats d'un tenant, comment en remplacer une partie par une authentification sans secret, et comment limiter les autres avec des politiques Entra ID. Le script d'audit est en fin d'article.
 
